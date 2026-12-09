@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成提示詞｜奇妙的空氣</title>
+<style>
+:root{font:17px/1.8 system-ui,sans-serif;color:#143b4f;background:#f2f8fb}
+body{margin:0}main{max-width:780px;margin:auto;padding:clamp(18px,5vw,48px)}
+a{color:#10516b}article{background:white;border:1px solid #b9d8e5;border-radius:20px;padding:clamp(18px,4vw,36px)}
+h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15;margin:.9rem 0}
+h2{font-size:1.24rem;margin:0 0 .45rem}p{margin:0 0 .65rem}ol{padding-left:1.45em;margin:.25rem 0}
+li+li{margin-top:.35rem}section{border-top:1px solid #cfe2eb;margin-top:1.4rem;padding-top:1.1rem}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+button{background:#10516b;color:white;border:0;border-radius:10px;font:inherit;font-weight:700;padding:.35rem .8rem;cursor:pointer}
+:focus-visible{outline:3px solid #a74b12;outline-offset:3px}
+</style></head>
+<body><main><nav><a href="./">返回奇妙的空氣</a></nav><h1>奇妙的空氣｜生成提示詞</h1>
+<div class="tools"><button type="button" id="copy">複製完整提示詞</button><span role="status" id="status"></span></div>
+<article id="prompt"><p>你是一位國小自然科教學設計師，也是能用原生 HTML、CSS 和 JavaScript 製作互動模擬的前端工程師。請製作繁體中文（臺灣用語）的「奇妙的空氣」教學網站，讓學生先做前測、動手實驗、閱讀觀念筆記，最後用後測檢查自己能否把所學用在生活情境。</p>
+<section><h2>教學目標</h2><ol><li>認識乾淨的空氣無色、無味，存在於教室、看似空的杯子和土壤孔隙等地方。</li><li>透過操作理解空氣占有空間、沒有固定形狀、有重量，而且可以壓縮。</li><li>比較不同風速，理解空氣流動形成風，流動越快風越強。</li><li>說明動植物都需要空氣，並能解釋充氣泳圈、風力傳播種子及帆船航行的原理。</li><li>能從通學情境選擇減少汽機車廢氣的做法，例如搭乘大眾運輸、步行或騎腳踏車。</li></ol></section>
+<section><h2>生成邏輯</h2><p>先為每個目標安排「操作 → 可觀察的變化 → 因果解釋」，再依這些觀察設計題目。每個實驗站都要提供一個可先猜的問題、一個學生能改變的條件，以及會隨操作更新的結果。用場景中的水面位置、氣泡、數字、物體形狀或動畫速度呈現變化，再用一兩句話連回學習目標。</p></section>
+<section><h2>互動實驗</h2><ol><li>倒扣杯子。直直把裝有乾紙的倒扣杯壓入水中，顯示紙仍乾燥。杯子傾斜時，畫出空氣以氣泡跑出、水進入杯內、紙變濕。</li><li>換容器。切換圓形和長條氣球，顯示充氣後的輪廓，說明空氣填滿容器。</li><li>空氣秤重。秤同一顆球打氣前後的重量。用 410 g、414 g 作為教學示意值，讓學生比較差值。</li><li>壓縮空氣。封住針筒出口，用滑桿推拉活塞。畫出活塞位置和空氣體積百分比，強調空氣量維持相同、體積變小。</li><li>風力試驗。讓學生切換無風、微風、中等風和強風。用種子和帆船的移動速度呈現風速差異。</li><li>充氣泳圈。比較扁平和充氣後的泳圈與水面，說明充氣能讓泳圈排開更多水、提供較大的浮力。</li><li>生物與空氣。切換小鳥和植物，說明兩者呼吸都需要氧氣。補充植物有光時會利用二氧化碳進行光合作用。</li><li>清新通學路。比較每人搭汽油車、多人搭公車、步行或騎腳踏車。用車輛數和排放示意帶出減少空氣污染的行動。</li></ol></section>
+<section><h2>畫面與操作</h2><p>在頁首放上「該網頁為國立清華大學劉品宏、私立華盛頓國民小學劉品宏老師製作。」使用天空、水面和實驗器材的配色，以 Canvas 或等效方法描繪玻璃杯、針筒、秤、泳圈與帆船，並用陰影、材質和相對位置增加辨識度。讓畫面和文字結果同時更新，支援手機、鍵盤操作和減少動態效果設定。畫面數值標明為教學示意。觀念筆記以短段落收納空氣性質、風力、生物需求與減污行動。</p></section>
+<section><h2>前測與後測</h2><p>各出 8 題三選一，兩份題目都涵蓋空氣分布、占據空間、形狀、重量、壓縮與風力；其餘題目分別檢查生物需求、浮力與減污等應用。前測用熟悉的情境掌握起點，作答時僅確認已記錄；後測以新情境或實驗觀察檢查應用，答題後提供原因。題目與選項皆可打亂，答案紀錄仍要對應原題與原選項索引。兩次測驗使用相同學生代號，交卷顯示答對題數與總題數。</p></section>
+<section><h2>紀錄與發布</h2><p>保留瀏覽器端的最近成績。需要集中收件時，獨立建立本單元的 Google 試算表，欄位為交卷時間、學生代號、測驗、答對題數、總題數與交卷編號。Apps Script 收到作答後驗證資料、重新計分，並以交卷編號避免重送時新增重複紀錄；介面收到成功回應後才顯示已送達。尚未啟用雲端收件時，清楚顯示成績只記錄在目前裝置。</p><p>將學生網頁整理成獨立的 index.html，可從自己的 GitHub Pages 網址直接操作。發布前檢查各站控制、前後測計分、手機排版與送出狀態；若啟用雲端收件，再用測試代號驗證試算表是否新增正確的一列。</p></section></article></main>
+<template id="prompt-text">你是一位國小自然科教學設計師，也是能用原生 HTML、CSS 和 JavaScript 製作互動模擬的前端工程師。請製作繁體中文（臺灣用語）的「奇妙的空氣」教學網站，讓學生先做前測、動手實驗、閱讀觀念筆記，最後用後測檢查自己能否把所學用在生活情境。
+
+【教學目標】
+1. 認識乾淨的空氣無色、無味，存在於教室、看似空的杯子和土壤孔隙等地方。
+2. 透過操作理解空氣占有空間、沒有固定形狀、有重量，而且可以壓縮。
+3. 比較不同風速，理解空氣流動形成風，流動越快風越強。
+4. 說明動植物都需要空氣，並能解釋充氣泳圈、風力傳播種子及帆船航行的原理。
+5. 能從通學情境選擇減少汽機車廢氣的做法，例如搭乘大眾運輸、步行或騎腳踏車。
+
+【生成邏輯】
+先為每個目標安排「操作 → 可觀察的變化 → 因果解釋」，再依這些觀察設計題目。每個實驗站都要提供一個可先猜的問題、一個學生能改變的條件，以及會隨操作更新的結果。用場景中的水面位置、氣泡、數字、物體形狀或動畫速度呈現變化，再用一兩句話連回學習目標。
+
+【互動實驗】
+1. 倒扣杯子。直直把裝有乾紙的倒扣杯壓入水中，顯示紙仍乾燥。杯子傾斜時，畫出空氣以氣泡跑出、水進入杯內、紙變濕。
+2. 換容器。切換圓形和長條氣球，顯示充氣後的輪廓，說明空氣填滿容器。
+3. 空氣秤重。秤同一顆球打氣前後的重量。用 410 g、414 g 作為教學示意值，讓學生比較差值。
+4. 壓縮空氣。封住針筒出口，用滑桿推拉活塞。畫出活塞位置和空氣體積百分比，強調空氣量維持相同、體積變小。
+5. 風力試驗。讓學生切換無風、微風、中等風和強風。用種子和帆船的移動速度呈現風速差異。
+6. 充氣泳圈。比較扁平和充氣後的泳圈與水面，說明充氣能讓泳圈排開更多水、提供較大的浮力。
+7. 生物與空氣。切換小鳥和植物，說明兩者呼吸都需要氧氣。補充植物有光時會利用二氧化碳進行光合作用。
+8. 清新通學路。比較每人搭汽油車、多人搭公車、步行或騎腳踏車。用車輛數和排放示意帶出減少空氣污染的行動。
+
+【畫面與操作】
+在頁首放上「該網頁為國立清華大學劉品宏、私立華盛頓國民小學劉品宏老師製作。」使用天空、水面和實驗器材的配色，以 Canvas 或等效方法描繪玻璃杯、針筒、秤、泳圈與帆船，並用陰影、材質和相對位置增加辨識度。讓畫面和文字結果同時更新，支援手機、鍵盤操作和減少動態效果設定。畫面數值標明為教學示意。觀念筆記以短段落收納空氣性質、風力、生物需求與減污行動。
+
+【前測與後測】
+各出 8 題三選一，兩份題目都涵蓋空氣分布、占據空間、形狀、重量、壓縮與風力；其餘題目分別檢查生物需求、浮力與減污等應用。前測用熟悉的情境掌握起點，作答時僅確認已記錄；後測以新情境或實驗觀察檢查應用，答題後提供原因。題目與選項皆可打亂，答案紀錄仍要對應原題與原選項索引。兩次測驗使用相同學生代號，交卷顯示答對題數與總題數。
+
+【紀錄與發布】
+保留瀏覽器端的最近成績。需要集中收件時，獨立建立本單元的 Google 試算表，欄位為交卷時間、學生代號、測驗、答對題數、總題數與交卷編號。Apps Script 收到作答後驗證資料、重新計分，並以交卷編號避免重送時新增重複紀錄；介面收到成功回應後才顯示已送達。尚未啟用雲端收件時，清楚顯示成績只記錄在目前裝置。
+將學生網頁整理成獨立的 index.html，可從自己的 GitHub Pages 網址直接操作。發布前檢查各站控制、前後測計分、手機排版與送出狀態；若啟用雲端收件，再用測試代號驗證試算表是否新增正確的一列。</template>
+<script>
+document.getElementById("copy").addEventListener("click",async()=>{
+  const status=document.getElementById("status");
+  try {
+    await navigator.clipboard.writeText(document.getElementById("prompt-text").content.textContent);
+    status.textContent="已複製。";
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents(document.getElementById("prompt"));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent="已選取完整提示詞，可使用瀏覽器的複製功能。";
+  }
+});
+</script></body></html>
