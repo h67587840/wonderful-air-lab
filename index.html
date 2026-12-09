@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奇妙的空氣｜互動實驗室</title>
+<style>
+:root{font:17px/1.65 system-ui,sans-serif;color:#10364c;background:#f4f9fc;--ink:#10516b;--edge:#b9d8e5}
+*{box-sizing:border-box}body{margin:0}main,nav,footer{max-width:1080px;margin:auto;padding-inline:clamp(16px,4vw,36px)}
+header{background:white;border-bottom:1px solid var(--edge)}nav{display:flex;gap:18px;padding-block:14px;flex-wrap:wrap}a{color:var(--ink)}nav a{font-weight:700}
+.credit{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 14px;color:#416477;font-size:.86rem}
+section,footer{margin-block:24px}.hero,.panel{border:1px solid var(--edge);border-radius:24px;padding:clamp(18px,4vw,40px);background:white}
+.hero{background:#d9f3fd;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:18px}
+h1,h2,h3,p{margin:0 0 .65em}h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.05;letter-spacing:-.05em}h2{line-height:1.2}
+button,input,select{font:inherit;color:inherit}button,.button{display:inline-block;background:white;border:1px solid var(--edge);border-radius:12px;padding:.55rem .85rem;text-decoration:none;font-weight:700;cursor:pointer;color:var(--ink)}
+button:hover,.button:hover{background:#effaff}.primary,button[aria-pressed=true]{background:var(--ink);color:white}.primary:hover,button[aria-pressed=true]:hover{background:#196780}
+:focus-visible{outline:3px solid #ab4b00;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-block:12px}.quiz-options{display:grid;gap:8px;margin-block:12px}.quiz-options button{text-align:left}
+.bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center}.scene{background:#e7f7fb;border:1px solid var(--edge);border-radius:18px;overflow:hidden}.scene canvas{width:100%;height:auto;display:block;aspect-ratio:480/300}
+#stations button{flex:1 0 auto}#controls button[aria-pressed=true]{background:var(--ink);color:white}
+.readout{background:#e7f7fb;padding:12px;border-radius:12px;margin-block:12px}.hero canvas{display:block;width:100%;height:auto;border:1px solid #b1d6e4;border-radius:18px}
+details{padding:8px 0;border-top:1px solid var(--edge)}summary{cursor:pointer;font-weight:700}input[type=range]{width:min(100%,320px);accent-color:var(--ink)}input[type=text]{max-width:100%;border:1px solid #5d8ea1;border-radius:8px;padding:.45rem}
+.selected{outline:2px solid var(--ink)}[hidden]{display:none!important}
+@media(max-width:650px){.hero,.bench{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav aria-label="主選單"><a href="#top">奇妙的空氣</a><a href="#quiz">前後測</a><a href="#lab">互動實驗</a><a href="#notes">觀念筆記</a></nav><p class="credit">該網頁為國立清華大學劉品宏、私立華盛頓國民小學劉品宏老師製作。</p></header>
+<main id="top">
+<section class="hero"><div><h1>奇妙的空氣</h1><p>看不見的空氣，能把紙留在乾燥的杯子裡，也能推著帆船前進。動手試試看。</p><div class="actions"><a class="button primary" href="#quiz">先做前測</a><a class="button" href="#lab">進入實驗室</a></div></div><canvas id="hero-scene" width="960" height="600" aria-hidden="true"></canvas></section>
+<section id="lab" class="panel"><h2>互動實驗室</h2><p>先猜會發生什麼，再操作並觀察結果。</p><div id="stations" class="actions" role="group" aria-label="選擇實驗站"></div><div class="bench"><div class="scene"><canvas id="scene" width="960" height="600" aria-hidden="true"></canvas></div><div><h3 id="experiment"></h3><p id="prompt"></p><div id="controls" class="actions"></div><p id="observation" class="readout" role="status"></p></div></div></section>
+<section id="notes" class="panel"><h2>觀念筆記</h2>
+<details><summary>空氣在哪裡？</summary><p>乾淨的空氣無色、無味，存在於我們周圍。房間裡、看似空的杯子裡，以及土壤的孔隙中都可能有空氣。</p></details>
+<details><summary>空氣有哪些性質？</summary><p>空氣會占據空間，也會充滿容器，因此沒有固定形狀。空氣有重量。出口封住時，把活塞往裡推，空氣會被壓縮在較小的空間裡。</p></details>
+<details><summary>風怎麼形成？</summary><p>流動的空氣形成風。空氣流動得越快，風就越強。風可以帶走蒲公英的種子，也能推動帆船。</p></details>
+<details><summary>空氣和生活有什麼關係？</summary><p>動物和植物都需要空氣。充氣泳圈撐開後能排開較多的水，受到水向上的浮力。搭乘大眾運輸工具、騎腳踏車或步行，可以減少汽機車排放，有助於維護生物需要的乾淨空氣。</p></details>
+</section>
+<section id="quiz" class="panel"><h2>前測與後測</h2><p>前後測各 8 題。請使用同一個學生代號，方便老師比對成績。</p><form id="quiz-menu"><label>老師發的學生代號 <input id="student" type="text" required maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,23}" autocomplete="off" autocapitalize="off" placeholder="例：A12"></label><div class="actions"><button name="phase" value="pre">開始前測</button><button name="phase" value="post">開始後測</button></div></form><div id="question"></div><div id="records" class="readout" hidden></div></section>
+</main>
+<footer>奇妙的空氣 · 實驗畫面為教學示意</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const observe = text => { byId("observation").textContent = text; };
+const stations = [
+  ["倒扣杯子", "空杯裡有東西嗎？", "把紙塞在杯底，將杯口朝下放進水裡。猜猜紙會不會濕。",
+    [["直直壓入水中","杯內的空氣占住空間，阻擋水進入杯底。"],["在水中傾斜杯子","空氣從杯口以氣泡跑出，水就能進入杯子。"]]],
+  ["換容器", "空氣有固定形狀嗎？", "把空氣裝進不同形狀的容器。",
+    [["充圓氣球","空氣填滿圓氣球，隨著氣球呈現圓形。"],["充長條氣球","空氣填滿長條形的內部，隨著容器改變形狀。"]]],
+  ["空氣秤重", "空氣有重量嗎？", "先秤同一顆未充飽的球，再充入更多空氣秤一次。",
+    [["秤未充飽的球","先記下重量。數字為教學示意。"],["打氣後再秤","球裡多裝了空氣，秤出的重量增加。數字為教學示意。"]]],
+  ["壓縮空氣", "空氣能擠進更小的空間嗎？", "封住針筒出口，再推拉活塞。", null],
+  ["風力試驗", "空氣動得越快，會怎樣？", "拖動風速，觀察種子與帆船。", null],
+  ["充氣泳圈", "充氣如何幫助泳圈浮在水面？", "比較同一個泳圈充氣前後的情形。",
+    [["放入未充氣泳圈","扁平的泳圈排開的水較少，能提供的浮力也較小。"],["放入充好氣的泳圈","充氣讓泳圈撐開、排開更多水，能提供較大的浮力。"]]],
+  ["生物與空氣", "哪些生物需要空氣？", "選擇動物或植物，看看牠們或它們怎麼使用空氣。",
+    [["觀察動物","動物呼吸時會用到氧氣。"],["觀察植物","植物呼吸也需要氧氣。植物在有光時，還能利用空氣中的二氧化碳進行光合作用。"]]],
+  ["清新通學路", "怎樣出門能減少空氣污染？", "模擬全班同學用不同方式通學。",
+    [["每人搭一輛汽油車","每人各搭一輛汽油車，需要更多車輛，因此通常有較多廢氣排放。"],["多人共乘公車","同一輛公車可以載許多人，共乘能減少路上的車輛。"],["步行或騎腳踏車","步行與騎一般腳踏車途中不會產生汽機車排放的廢氣。"]]]
+];
+function button(text, action) {
+  const element = document.createElement("button");
+  element.type = "button";
+  element.textContent = text;
+  element.onclick = action;
+  return element;
+}
+function slider(label, max, value, update) {
+  const wrapper = document.createElement("label");
+  wrapper.textContent = label;
+  const input = document.createElement("input");
+  Object.assign(input,{type:"range",min:0,max,value});
+  wrapper.append(document.createElement("br"),input);
+  byId("controls").append(wrapper);
+  input.oninput = () => update(Number(input.value),input);
+  input.oninput();
+}
+let drawing = byId("hero-scene").getContext("2d");
+drawing.scale(2,2);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const visual = {station:0, choice:-1, start:0, frame:0};
+function tone(x,y,toX,toY,...colors) {
+  const gradient=drawing.createLinearGradient(x,y,toX,toY);
+  colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color));
+  return gradient;
+}
+function box(x,y,w,h,fill,stroke,r=0) {
+  drawing.beginPath();
+  drawing.roundRect(x,y,w,h,r);
+  if(fill){drawing.fillStyle=fill;drawing.fill();}
+  if(stroke){drawing.strokeStyle=stroke;drawing.stroke();}
+}
+function oval(x,y,rx,ry,fill,stroke) {
+  drawing.beginPath();
+  drawing.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  if(fill){drawing.fillStyle=fill;drawing.fill();}
+  if(stroke){drawing.strokeStyle=stroke;drawing.stroke();}
+}
+function line(points,color,width=1,fill) {
+  drawing.beginPath();
+  points.forEach(([x,y],i)=>i?drawing.lineTo(x,y):drawing.moveTo(x,y));
+  if(fill){drawing.closePath();drawing.fillStyle=fill;drawing.fill();}
+  if(color){drawing.lineWidth=width;drawing.strokeStyle=color;drawing.stroke();drawing.lineWidth=1;}
+}
+function textLabel(text,x,y,color="#1e4050",size=15) {
+  drawing.font="600 "+size+"px system-ui, sans-serif";
+  drawing.fillStyle=color;
+  drawing.fillText(text,x,y);
+}
+function shadow(x,y,w,h=8) { oval(x,y,w,h,"#223d4829"); }
+function waves(y,seconds,deep="#28789e") {
+  box(0,y,480,300-y,tone(0,y,0,300,"#85c7db",deep));
+  for(let row=0;row<5;row++) {
+    for(let col=0;col<5;col++){
+      const x=(col*114+row*26+seconds*10)%555-60;
+      const level=y+8+row*19;
+      drawing.beginPath();
+      drawing.moveTo(x,level);
+      drawing.quadraticCurveTo(x+16,level-5,x+43,level);
+      drawing.strokeStyle=row%2?"#f2ffff62":"#e8faff9e";
+      drawing.stroke();
+    }
+  }
+}
+function cup(choice,amount,seconds) {
+  const y=choice<0?61:61+66*amount;
+  const angle=choice===1?-.43*amount:0;
+  box(60,101,360,159,tone(60,0,420,0,"#e2eff2","#f8ffff","#dae7ea"),"#7b9ea9",14);
+  drawing.save();
+  drawing.beginPath();drawing.roundRect(62,104,356,153,12);drawing.clip();
+  waves(159,seconds);
+  drawing.restore();
+  drawing.save();
+  drawing.translate(239,y);
+  drawing.rotate(angle);
+  const edge="#477488";
+  line([[-46,0],[46,0],[62,97],[-62,97]],edge,2,tone(-62,0,62,0,"#e5fbffbe","#f9ffff42","#f3fdff5c","#afdae980"));
+  oval(0,0,46,9,"#e5f6fa","#729bab");
+  oval(0,97,62,11,"#f6ffff42",edge);
+  const wet=choice===1 && amount>.55;
+  box(-25,12,50,14,wet?"#789da8":"#fcf4db",wet?"#547a88":"#bba87f",3);
+  line([[-37,12],[-49,83]],"#ffffffbd",4);
+  drawing.restore();
+  if(choice===1){
+    for(let i=0;i<7;i++){
+      const rise=(seconds*44+i*14)%93;
+      oval(280+Math.sin(i+rise/15)*12+rise*.34,245-rise,3+i%3,3+i%3,"#e8ffff66","#f8ffff");
+    }
+  }
+  textLabel(choice<0?"杯口朝下":choice===0?"空氣留在杯內":"氣泡跑出，水進入杯中",24,32);
+}
+function balloon(choice,amount) {
+  const long=choice===1;
+  const rx=26+(long?104:43)*amount;
+  const ry=25+(long?-1:42)*amount;
+  const color=tone(240-rx,150-ry,240+rx,150+ry,"#ffc3a6","#e9664c","#9b302d");
+  shadow(240,244,rx*.86);
+  oval(240,142,rx,ry,color,"#a7403b");
+  const knotX=long?240-rx:240;
+  const knotY=long?142:142+ry;
+  line([[knotX,knotY],[knotX-9,knotY+11],[knotX+6,knotY+10]],"#8d3a38",1,"#bc4840");
+  drawing.save();drawing.translate(224,130-ry*.27);drawing.rotate(-.42);
+  oval(0,0,rx*.29,ry*.11,"#fff2e49c");drawing.restore();
+  textLabel(choice<0?"選擇一個氣球":long?"長條氣球":"圓氣球",24,32);
+}
+function ball(x,y,r) {
+  const fill=drawing.createRadialGradient(x-r*.36,y-r*.55,2,x,y,r);
+  fill.addColorStop(0,"#ffd19b");fill.addColorStop(.65,"#d78038");fill.addColorStop(1,"#984521");
+  oval(x,y,r,r,fill,"#7c4628");
+  drawing.save();drawing.clip();
+  for(const offset of [-.6,.05,.6]){
+    drawing.beginPath();drawing.moveTo(x-r,y+r*offset);
+    drawing.bezierCurveTo(x-r*.25,y+r*(offset-.6),x+r*.45,y+r*(offset+.6),x+r,y+r*offset);
+    drawing.strokeStyle="#77401f";drawing.lineWidth=2;drawing.stroke();
+  }
+  drawing.restore();
+}
+function scaleScene(choice,amount) {
+  shadow(240,250,139);
+  box(110,186,260,61,tone(110,0,370,0,"#465966","#899ca5","#435460"),"#384e5d",17);
+  box(122,180,236,17,tone(0,180,0,197,"#e2e9ec","#8ca3ad"),"#8197a2",7);
+  ball(240,116-(choice===1?amount*5:0),65+(choice===1?amount*5:0));
+  box(192,204,96,31,"#243f3d","#172e2b",6);
+  textLabel(choice<0?"— g":(choice===0?410:410+Math.round(4*amount))+" g",209,226,"#baf4d8",19);
+  textLabel("同一顆球，充入不同量的空氣",24,32);
+}
+function syringe(value) {
+  const stop=328-value*49;
+  shadow(235,211,168);
+  box(72,120,274,73,tone(0,120,0,193,"#f2ffff","#a7c7d860","#e9f7fa"),"#698e9e",9);
+  box(48,145,28,22,"#bacbd3","#698e9e",5);
+  box(37,143,16,26,"#3a5360","#2a4756",4);
+  box(74,125,stop-83,63,tone(0,125,0,188,"#edf9ffac","#7fc8e478","#e0f4feaa"),null,5);
+  box(stop-12,125,14,63,tone(0,125,0,188,"#718592","#253c47"),null,3);
+  box(stop,146,87,22,tone(0,146,0,168,"#e4ecef","#8ba3b0"),"#718e9d",4);
+  box(stop+82,123,13,67,"#b3c7d0","#637b8a",4);
+  for(let i=0;i<11;i++) line([[92+i*22,127],[92+i*22,127+(i%5?9:17)]],"#49646f");
+  textLabel("封住的出口",22,103);
+  line([[59,109],[46,137]],"#547e91");
+  textLabel("空氣體積 "+Math.round(100-value*20)+"%",24,32);
+}
+function sailboat(x,y,bob) {
+  drawing.save();drawing.translate(x,y+bob);
+  line([[-65,0],[65,0],[45,19],[-47,19]],"#4d453c",2,tone(0,0,0,19,"#df9463","#7c3d2a"));
+  line([[0,0],[0,-96]],"#5a5349",3);
+  line([[4,-92],[47,-10],[4,-10]],"#b3a697",1,tone(4,-66,47,-10,"#fff9e9","#d9d8c8"));
+  line([[-5,-79],[-46,-12],[-5,-12]],"#9aaeb5",1,tone(-43,-12,0,-68,"#dadfe0","#fffff5"));
+  drawing.restore();
+}
+function windScene(value,seconds) {
+  waves(182,seconds*value);
+  const travel=value?((seconds*value*17)%360):0;
+  sailboat(121+travel*.83,206,Math.sin(seconds*2)*2);
+  for(let i=0;i<10;i++){
+    const x=25+i*18+(travel*(.4+(i%3)*.13))%220;
+    const y=84+i%4*16+(value?Math.sin(seconds*2+i)*9:0);
+    line([[x,y],[x+2,y+12]],"#8e7658",1.2);
+    for(let tip=-2;tip<=2;tip++)line([[x,y],[x+tip*3,y-7+Math.abs(tip)]],"#fff7e8",1.5);
+  }
+  if(value) for(let i=0;i<7;i++){
+    const x=(i*87+travel*1.8)%515-28;
+    line([[x,55+i%3*21],[x+13+value*10,55+i%3*21]],"#6796a766",1.5);
+  }
+  textLabel(["無風","微風","中等風","強風"][Math.round(value)],24,32);
+}
+function ring(choice,amount,seconds) {
+  waves(150,seconds);
+  const puff=choice===1?amount:0;
+  const y=183-34*puff+Math.sin(seconds*2)*3*puff;
+  shadow(239,195,108,13);
+  drawing.beginPath();
+  drawing.ellipse(240,y,108,13+puff*42,0,0,Math.PI*2);
+  drawing.ellipse(240,y-3,60,4+puff*20,0,0,Math.PI*2,true);
+  drawing.fillStyle=tone(0,y-49,0,y+47,"#ffd49b","#f69e45","#c85f24");
+  drawing.fill("evenodd");drawing.strokeStyle="#b86936";drawing.stroke();
+  drawing.beginPath();drawing.ellipse(240,y-3,80,9+puff*28,0,Math.PI*1.1,Math.PI*1.9);
+  drawing.strokeStyle="#fff1cbaa";drawing.lineWidth=4;drawing.stroke();drawing.lineWidth=1;
+  textLabel(choice<0?"泳圈放進水中會怎樣？":choice===0?"未充氣":"充氣後浮在水面",24,32);
+}
+function organisms(choice,seconds) {
+  box(0,211,480,89,tone(0,211,0,300,"#98b39a","#566e56"));
+  if(choice!==1){
+    const breath=1+Math.sin(seconds*3)*.025;
+    shadow(122,231,57);
+    line([[95,190],[90,223],[78,225]],"#7e5b3f",3);
+    line([[114,192],[116,222],[107,228]],"#7e5b3f",3);
+    line([[91,170],[44,193],[68,201],[115,188]],"#514b40",1,"#746d60");
+    oval(112,169,48,36*breath,tone(80,143,140,195,"#bcac92","#796f60"),"#68645b");
+    oval(102,167,34,16,"#8c8171","#685d4d");
+    oval(146,140,25,24,tone(128,120,158,158,"#9c8c73","#675e50"),"#63584b");
+    oval(154,134,4,4,"#1c2427");oval(155,133,1,1,"white");
+    line([[166,140],[188,147],[166,151]],"#81613c",1,"#dab36b");
+  }
+  if(choice!==0){
+    shadow(338,240,54);
+    line([[298,192],[379,192],[366,240],[313,240]],"#864f39",1,tone(300,192,375,239,"#d88d67","#a4543a"));
+    oval(338,191,41,10,"#594635","#aa684a");
+    line([[340,189],[336,106],[353,71]],"#407449",4);
+    for(const [x,y,angle] of [[313,138,.58],[362,128,-.53],[317,104,.74],[365,91,-.57]]){
+      drawing.save();drawing.translate(x,y);drawing.rotate(angle+Math.sin(seconds*2)*.055);
+      oval(0,0,25,10,tone(-20,-10,20,10,"#a2bd6c","#4d844e","#2e623d"),"#4d764a");
+      line([[-18,0],[20,0]],"#c1d599",1);drawing.restore();
+    }
+  }
+  if(choice>=0){
+    const x=choice===0?201:373;
+    textLabel("O₂",x,111,"#265d74",17);
+    const drift=12*(seconds%1.6);
+    line([[x+13,118+drift],[x+8,125+drift],[x+5,117+drift]],"#568ba1",2);
+  }
+  textLabel(choice<0?"動物和植物都需要空氣":choice===0?"動物呼吸需要氧氣":"植物呼吸也需要氧氣",24,32);
+}
+function vehicle(x,y,bus,color) {
+  const w=bus?144:79;
+  shadow(x+w/2,y+4,w/2,4);
+  box(x,y-34,w,32,tone(0,y-34,0,y,color,"#42748b"),"#3a5765",bus?6:11);
+  if(!bus)line([[x+13,y-32],[x+27,y-49],[x+53,y-49],[x+66,y-32]],"#416371",1,color);
+  for(let i=0;i<(bus?5:2);i++)box(x+9+i*(bus?24:27),y-(bus?30:33),bus?19:22,11,"#d7ebed","#72919c",2);
+  for(const wheel of [x+17,x+w-17]){oval(wheel,y,8,8,"#293b43");oval(wheel,y,3,3,"#acbdc7");}
+}
+function traffic(choice,seconds) {
+  for(let i=0;i<11;i++)box(i*49,81-(i%3)*16,39,107,"#a6bbc3","#98aeb9",3);
+  box(0,174,480,29,"#91aa85");
+  box(0,203,480,77,tone(0,203,0,280,"#6e7e86","#53656e"));
+  for(let i=0;i<8;i++)box(i*73,245,35,3,"#f2e2b5");
+  const shift=seconds?seconds*36%520:0;
+  if(choice===2){
+    const x=65+shift*.63;
+    for(const wheel of [x,x+45])oval(wheel,228,13,13,null,"#203a46");
+    line([[x,228],[x+12,208],[x+26,228],[x,228],[x+29,207],[x+45,228],[x+39,204],[x+49,201]],"#d8f3ef",2.5);
+    oval(x+19,176,7,7,"#a96e50");line([[x+15,185],[x+25,194],[x+40,204]],"#294a62",5);
+    line([[x+15,185],[x+12,204],[x+28,215],[x+24,227]],"#253e48",5);
+  } else {
+    const count=choice===1?1:3;
+    for(let i=0;i<count;i++){
+      const x=(58+i*151+shift)%590-40;
+      vehicle(x,231,choice===1,["#dfaa60","#82aeae","#c68a7f"][i]);
+      for(let puff=0;puff<(choice===1?1:3);puff++){
+        const rise=(seconds*17+puff*8)%30;
+        oval(x-6-rise,226-rise*.42,3+rise*.14,3+rise*.1,"#c0c8c365");
+      }
+    }
+  }
+  textLabel(choice===2?"腳踏車不排放車輛廢氣":choice===1?"同一輛公車可載多人":"汽油車排放廢氣示意",24,32);
+}
+const experiments=[cup,balloon,scaleScene,syringe,windScene,ring,organisms,traffic];
+box(0,0,480,300,tone(0,0,0,300,"#a5d4e3","#f2faf9","#b7dce5"));
+line([[0,179],[58,157],[114,171],[163,154],[234,182]],null,1,"#8eb5b9");
+waves(183,0);
+oval(300,216,85,11,"#d1eef270");
+sailboat(300,209,0);
+drawing=byId("scene").getContext("2d");
+drawing.scale(2,2);
+function showScene(station,choice) {
+  cancelAnimationFrame(visual.frame);
+  visual.station=station;
+  visual.choice=choice;
+  visual.start=performance.now();
+  const render=now=>{
+    const time=reducedMotion.matches?0:Math.max(0,(now-visual.start)/1000);
+    const progress=reducedMotion.matches?1:Math.min(1,time*2);
+    box(0,0,480,300,tone(0,0,0,300,"#eff7f7","#d9e9ed","#bacfd4"));
+    if([3,4].includes(visual.station)){
+      experiments[visual.station](Math.max(0,visual.choice),time);
+    }else{
+      experiments[visual.station](visual.choice,visual.choice<0?0:progress,time);
+    }
+    if(!reducedMotion.matches && time<8 && visual.choice>=0){
+      visual.frame=requestAnimationFrame(render);
+    }
+  };
+  render(visual.start);
+}
+function openStation(index) {
+  const [, title, prompt, options] = stations[index];
+  [...byId("stations").children].forEach((item,i)=>item.setAttribute("aria-pressed",String(i===index)));
+  byId("experiment").textContent = title;
+  byId("prompt").textContent = prompt;
+  byId("controls").replaceChildren();
+  showScene(index,-1);
+  observe("動手操作後，看看這裡的觀察結果。");
+  if (options) {
+    options.forEach(([label, result],choice)=>{
+      const control=button(label,()=>{
+        [...byId("controls").children].forEach(item=>item.setAttribute("aria-pressed",String(item===control)));
+        showScene(index,choice);
+        observe(result);
+      });
+      control.setAttribute("aria-pressed","false");
+      byId("controls").append(control);
+    });
+  } else if (index===3) {
+    slider("往內推活塞",3,0,(value,input)=>{
+      const volume = 100 - value * 20;
+      showScene(index,value);
+      input.setAttribute("aria-valuetext","空氣體積約為原來的 "+volume+"%");
+      observe("空氣體積約為起初的 "+volume+"%。出口封住，同一團空氣被壓在更小的空間裡。");
+    });
+  } else {
+    slider("調整風速",3,0,(value,input)=>{
+      const levels = ["無風","微風","中等風","強風"];
+      showScene(index,value);
+      input.setAttribute("aria-valuetext",levels[value]);
+      observe(levels[value]+"。"+["種子與帆船沒有受到風的推動。","空氣緩緩流動，種子輕飄，帆船慢慢前進。","空氣流動加快，對種子和帆的推動更明顯。","空氣流動最快，風最強，種子和帆船移動也更快。"][value]);
+    });
+  }
+}
+stations.forEach(([label],i)=>byId("stations").append(button(label,()=>openStation(i))));
+openStation(0);
+// 每題第一個選項為正解，顯示時會打亂順序。
+const questions = {
+  pre: [
+    ["關上門窗的教室裡有空氣嗎？","有，空氣就在我們周圍","沒有，空氣只在戶外","沒有，空氣要看得見才算","乾淨的空氣無色、無味，教室裡也有空氣。"],
+    ["把空杯倒扣直直壓進水裡，水為什麼進不滿杯子？","杯中的空氣占了空間","杯子把水全部吸走了","杯中完全沒有東西","杯子裡的空氣會占據空間。"],
+    ["把空氣裝進長條氣球，空氣會呈現什麼形狀？","配合氣球，呈現長條形","一定維持圓形","一定維持正方形","空氣沒有固定形狀，會填滿容器。"],
+    ["同一顆球打進更多空氣，秤出的重量通常怎麼變？","變重","變輕","完全不變","空氣也有重量。"],
+    ["封住針筒出口並往內推活塞，裡面的空氣會怎樣？","被壓縮在較小的空間","穿過封住的出口","占據更大的空間","空氣可以被壓縮。"],
+    ["風是怎麼形成的？","空氣流動形成風","空氣靜止就會形成風","只要有陽光就一定有風","空氣流動越快，風就越強。"],
+    ["下列哪一組的兩個成員都需要空氣？","小鳥和小樹","小鳥和石頭","小樹和玻璃杯","動物與植物都需要空氣才能生存。"],
+    ["哪一種上學方式有助於減少汽機車廢氣？","騎腳踏車","請家人各開一輛車","讓車子停著一直發動","騎腳踏車或搭大眾運輸工具有助於減少排放。"]
+  ],
+  post: [
+    ["土壤泡水時冒出氣泡。這表示什麼？","土壤孔隙原本有空氣","無色的空氣只在天空","土壤裡原本沒有空間","空氣無色、無味，也可能存在於土壤孔隙。"],
+    ["倒扣的杯子在水中一傾斜，氣泡跑出後會發生什麼事？","水進入空氣原本占據的地方","水從杯子旁邊消失","水完全不能進杯子","空氣離開後，水就能占據那個空間。"],
+    ["圓氣球和長氣球都能充氣，這說明什麼？","空氣會依容器改變形狀","空氣總保持圓形","兩種氣球裡的空氣形狀一定相同","空氣會填滿容器，沒有固定形狀。"],
+    ["用秤比較同一顆球充氣前後，怎麼看出空氣有重量？","多充空氣後秤出的重量增加","球變圓就能讀出重量","充氣前後重量一定相等","多充入的空氣會讓球的重量增加。"],
+    ["封住針筒出口，活塞推入後，哪項觀察最能說明空氣可壓縮？","空氣占據的體積縮小","空氣換了顏色","針筒外面出現水珠","同一團空氣能被擠進較小的空間。"],
+    ["空氣流動加快時，蒲公英種子與帆船可能怎麼變？","種子被吹動，帆船也受到較強的推動","兩者一定立刻停下","風只會影響種子","風是流動的空氣，能傳播種子，也能推動帆船。"],
+    ["同一個泳圈充氣後，為什麼更能提供浮力？","泳圈撐開後能排開更多水","空氣把水變重了","泳圈充氣後就沒有重量","物體排開的水越多，受到水向上的浮力也越大。"],
+    ["為了讓動植物有乾淨的空氣，下列哪種做法較合適？","大家共乘公車，減少各自開車","每人分開搭一輛汽油車","在校門口長時間怠速","動植物都需要空氣，搭乘大眾運輸可減少車輛排放。"]
+  ]
+};
+const scoresEndpoint = "";
+const phaseName = {pre:"前測",post:"後測"};
+const storageKey = "wonderful-air-scores-v1";
+let records = [];
+try { records = JSON.parse(localStorage.getItem(storageKey)) || []; } catch {}
+let quiz;
+function shuffle(items) {
+  const result = [...items];
+  for (let i=result.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [result[i],result[j]] = [result[j],result[i]];
+  }
+  return result;
+}
+function renderRecords() {
+  const root = byId("records");
+  root.replaceChildren();
+  root.hidden = records.length===0;
+  if (root.hidden) return;
+  const title=document.createElement("h3");
+  title.textContent="這台裝置的最近紀錄";
+  root.append(title);
+  records.slice(0,5).forEach(record=>{
+    const status = document.createElement("p");
+    const send = button("重送成績",()=>submit(record,status,send));
+    status.textContent = phaseName[record.phase]+" "+record.score+" / "+record.answers.length+"。"+(record.sent?"老師已收到。":"已在這台裝置記錄。");
+    root.append(status);
+    if (!record.sent && (scoresEndpoint || globalThis.google?.script?.run)) root.append(send);
+  });
+}
+function saveRecords() {
+  try { localStorage.setItem(storageKey,JSON.stringify(records)); return true; } catch { return false; }
+}
+async function submit(record,status,retry) {
+  const script = globalThis.google?.script?.run;
+  if (!scoresEndpoint && !script) {
+    status.textContent="目前為本機模式，Google 試算表收件尚未啟用。";
+    return;
+  }
+  retry.disabled = true;
+  status.textContent="正在傳送成績…";
+  const {id,student,phase,answers} = record;
+  try {
+    const payload = {id,student,phase,answers};
+    let result;
+    if (script) {
+      result = await new Promise((resolve,reject)=>script.withSuccessHandler(resolve).withFailureHandler(reject).saveScore(payload));
+    } else {
+      const response = await fetch(scoresEndpoint,{method:"POST",body:JSON.stringify(payload),credentials:"omit",signal:AbortSignal.timeout(15000)});
+      if (!response.ok) throw new Error("Submission rejected");
+      result = await response.json();
+    }
+    if (!result.ok) throw new Error("Submission rejected");
+    record.sent=true;
+    saveRecords();
+    status.textContent="成績已送給老師。";
+    retry.hidden=true;
+    renderRecords();
+  } catch {
+    status.textContent="尚未收到交卷確認。可以重送同一份作答。";
+    retry.hidden=false;
+    retry.disabled=false;
+  }
+}
+function showQuestion() {
+  const root = byId("question");
+  root.replaceChildren();
+  const heading=document.createElement("h3");
+  heading.tabIndex=-1;
+  root.append(heading);
+  if (quiz.position===quiz.order.length) {
+    const {order,position,...record}=quiz;
+    records.unshift(record);
+    const stored = saveRecords();
+    heading.textContent=phaseName[record.phase]+"完成，答對 "+record.score+" / "+record.answers.length+" 題";
+    const status=document.createElement("p");
+    status.setAttribute("role","status");
+    const retry=button("重送成績",()=>submit(record,status,retry));
+    retry.hidden=true;
+    root.append(status,retry);
+    renderRecords();
+    heading.focus();
+    void submit(record,status,retry);
+    if (!stored) {
+      const notice=document.createElement("p");
+      notice.textContent="瀏覽器無法保存紀錄。請在離開此頁前確認交卷狀態。";
+      root.append(notice);
+    }
+    return;
+  }
+  const index=quiz.order[quiz.position];
+  const [prompt,...choices]=questions[quiz.phase][index];
+  const explanation=choices.pop();
+  heading.textContent=phaseName[quiz.phase]+" "+(quiz.position+1)+" / "+quiz.order.length+"　"+prompt;
+  const options=document.createElement("div");
+  options.className="quiz-options";
+  const feedback=document.createElement("p");
+  feedback.className="readout";
+  feedback.setAttribute("role","status");
+  feedback.hidden=true;
+  const next=button(quiz.position===quiz.order.length-1?"交卷":"下一題",()=>{quiz.position++;showQuestion();});
+  next.className="primary";
+  next.disabled=true;
+  shuffle(choices.map((_,i)=>i)).forEach(i=>{
+    const option=button(choices[i],()=>{
+      quiz.answers[index]=i;
+      quiz.score+=Number(i===0);
+      [...options.children].forEach(item=>{item.disabled=true;});
+      option.classList.add("selected");
+      feedback.textContent=quiz.phase==="pre"?"已記下這題的答案。":(i===0?"答對了！":"正確答案是「"+choices[0]+"」。")+explanation;
+      feedback.hidden=false;
+      next.disabled=false;
+      next.focus();
+    });
+    options.append(option);
+  });
+  root.append(options,feedback,next);
+  heading.focus();
+}
+byId("quiz-menu").addEventListener("submit",event=>{
+  event.preventDefault();
+  const phase=event.submitter?.value || "pre";
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  const id=Array.from(bytes,byte=>byte.toString(16).padStart(2,"0")).join("");
+  quiz={id,student:byId("student").value,phase,answers:[],score:0,position:0,order:shuffle(questions[phase].map((_,i)=>i))};
+  showQuestion();
+});
+renderRecords();
+</script>
+</body>
+</html>
